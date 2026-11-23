@@ -9,4 +9,13 @@ def find_all_users_name(data: dict)->list:
     Returns:
         list: List containing all the users name.
     """
-    return
+    users=[]
+    for i in data["messages"]:
+        if "from" in i:
+           name=i["from"]
+           if name not in users:
+            users.append(name)
+
+    return users
+data=read_data("data/result.json")
+print(find_all_users_name(data))
