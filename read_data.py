@@ -10,4 +10,7 @@ def read_data(file_path: str)->dict:
     
     """
     #open file
-    return
+    f = open(file_path, "rb").read()
+    d = json.loads(f)
+    return d
+
