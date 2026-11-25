@@ -11,4 +11,11 @@ def find_user_message_count(data: dict, users_id: list)->dict:
     Returns:
         dict: Number of messages of the users
     """
-    return
+    for i in users_id:
+        count=0
+        for x in data["messages"]:
+            if x["from_id"]==users_id:
+                count += 1
+    return count
+data=read_data("data/result.json")
+print(data)            
