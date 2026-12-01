@@ -11,11 +11,10 @@ def find_all_users_id(data: dict)->list:
     """
     users=[]
     for i in data["messages"]:
-        if "id" in i:
-            name=i["id"]
+        if "from_id" in i:
+            name=i["from_id"]
             if name not in users:
               users.append(name)
-    
+        
     return users
 data=read_data("data/result.json")
-print(find_all_users_id(data))
